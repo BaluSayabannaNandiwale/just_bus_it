@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just Bus It - Bus Tracking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.jpg" alt="Just Bus It Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#bus-status">Bus Status</a></li>
+            <li><a href="#bus-tracking">Bus Tracking</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <button class="auth-btn login-btn" onclick="openModal('loginModal')">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </button>
+            <button class="auth-btn signup-btn" onclick="openModal('signupModal')">
+                <i class="fas fa-user-plus"></i>
+                <span>Sign Up</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <div class="auth-header">
+                <i class="fas fa-user-circle"></i>
+                <h2>Welcome Back!</h2>
+                <p>Login to access your account</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="auth-submit">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login Now</span>
+                </button>
+                <p class="form-footer">Don't have an account? <a href="#" onclick="switchModal('loginModal', 'signupModal')">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <div class="auth-header">
+                <i class="fas fa-user-plus"></i>
+                <h2>Create Account</h2>
+                <p>Join us for a better bus tracking experience</p>
+            </div>
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Create Password" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="confirmPassword" placeholder="Confirm Password" required>
+                </div>
+                <div class="form-options">
+                    <label class="terms">
+                        <input type="checkbox" name="terms" required>
+                        <span>I agree to the <a href="#">Terms & Conditions</a></span>
+                    </label>
+                </div>
+                <button type="submit" class="auth-submit">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Create Account</span>
+                </button>
+                <p class="form-footer">Already have an account? <a href="#" onclick="switchModal('signupModal', 'loginModal')">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>Welcome to Just Bus It</h1>
+            <p>Your Smart Bus Tracking Solution</p>
+            <div class="cta-buttons">
+                <a href="#" onclick="openLalpari3()" class="cta-button">Bus status</a>
+                <a href="#" onclick="openBusTrackingSystem()" class="cta-button">
+                    <i class="fas fa-bus"></i>
+                    <span>Bus Tracking System</span>
+                </a>
+                <a href="#" onclick="openAIPlanner()" class="cta-button ai-planner">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Trip Planner</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2>Our Features</h2>
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Live Updates</h3>
+                    <p>Get instant updates about your bus schedule</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Get help anytime you need it</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Service</h3>
+                    <p>Your safety is our top priority</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2>About the Project</h2>
+            <div class="project-details">
+                <div class="project-info">
+                    <h3>Project Overview</h3>
+                    <p>Just Bus It is an innovative bus tracking and trip planning system designed to make public transportation more accessible and efficient. Our system combines AI technology with real-time updates to provide the best route planning experience.</p>
+                </div>
+                <div class="team-members">
+                    <h3>Our Team</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="ashwini.png" alt="Ashwini Channa" class="team-member-photo">
+                            <h4>Ashwini Channa</h4>
+                            <p>Project Lead</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="rutuja.jpg" alt="Rutuja Bansode" class="team-member-photo">
+                            <h4>Rutuja Bansode</h4>
+                            <p>UI/UX Designer</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="poonam.jpg" alt="Balu Nandiwale" class="team-member-photo">
+                            <h4>Poonam Mhanta</h4>
+                            <p>network manager</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="manas.jpg" alt="Rutuja Bansode" class="team-member-photo">
+                            <h4>Manas Dhotre</h4>
+                            <p>Frontend Developer</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="shivam.jpg" alt="Rutuja Bansode" class="team-member-photo">
+                            <h4>shivam Pauskar</h4>
+                            <p>IoT</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="balu.jpg" alt="Rutuja Bansode" class="team-member-photo">
+                            <h4>Balu Nandiwale</h4>
+                            <p>Backend  or AI Specialist<p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <input type="text" placeholder="Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Just Bus It. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 

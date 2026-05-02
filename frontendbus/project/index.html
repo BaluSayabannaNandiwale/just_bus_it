@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustBUSiT - Bus Tracking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JustBUSiT</h1>
+            <p>Real-time Bus Tracking System</p>
+        </header>
+
+        <main>
+            <div class="dashboard">
+                <div class="search-section">
+                    <input type="text" id="busSearch" placeholder="Enter Bus ID to search...">
+                    <button onclick="searchBus()">Search</button>
+                </div>
+
+                <div class="bus-list">
+                    <h2>All Buses</h2>
+                    <div id="busContainer"></div>
+                </div>
+
+                <div class="update-section">
+                    <h2>Update Bus Location</h2>
+                    <form id="updateForm">
+                        <input type="number" id="updateBusId" placeholder="Bus ID" required>
+                        <input type="number" id="updateLocation" placeholder="Location (0-100)" required>
+                        <input type="number" id="updateETA" placeholder="ETA (minutes)" required>
+                        <select id="updateStatus" required>
+                            <option value="">Select Status</option>
+                            <option value="On Time">On Time</option>
+                            <option value="Delayed">Delayed</option>
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <div id="searchResult" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Bus Details</h2>
+                <div id="searchResultContent"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

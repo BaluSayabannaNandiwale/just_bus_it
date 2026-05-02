@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Stand Search</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .bus-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .bus-card:hover {
+            transform: translateY(-2px);
+        }
+        .platform-badge {
+            background: #007bff;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+        .route-info {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <h2 class="text-center mb-4">Bus Stand Search</h2>
+        <div class="mb-4">
+            <div class="input-group">
+                <input type="text" id="busStandInput" class="form-control" placeholder="Enter bus stand name...">
+                <button class="btn btn-primary" onclick="searchBusStand()">Search</button>
+            </div>
+        </div>
+        
+        <div id="loading" class="loading">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <div id="noResults" class="no-results">
+            <p>No buses found at this bus stand.</p>
+        </div>
+
+        <div id="busList" class="mt-4">
+            <!-- Bus cards will be dynamically added here -->
+        </div>
+    </div>
+
+    <script>
+        function searchBusStand() {
+            const busStandName = document.getElementById('busStandInput').value;
+            if (!busStandName) {
+                alert('Please enter a bus stand name');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('noResults').style.display = 'none';
+            document.getElementById('busList').innerHTML = '';
+
+            // Make API call
+            fetch(`/api/bus-stand/${encodeURIComponent(busStandName)}/`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('loading').style.display = 'none';
+                    
+                    if (data.length === 0) {
+                        document.getElementById('noResults').style.display = 'block';
+                        return;
+                    }
+
+                    const busList = document.getElementById('busList');
+                    data.forEach(bus => {
+                        const busCard = createBusCard(bus);
+                        busList.appendChild(busCard);
+                    });
+                })
+                .catch(error => {
+                    document.getElementById('loading').style.display = 'none';
+                    alert('Error fetching bus data. Please try again.');
+                });
+        }
+
+        function createBusCard(bus) {
+            const card = document.createElement('div');
+            card.className = 'bus-card';
+            card.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="mb-0">Bus ${bus.bus_number}</h5>
+                    <span class="platform-badge">Platform ${bus.platform_number}</span>
+                </div>
+                <div class="route-info">
+                    <p class="mb-1"><strong>Route:</strong> ${bus.route_name}</p>
+                    <p class="mb-1"><strong>From:</strong> ${bus.start_location}</p>
+                    <p class="mb-0"><strong>To:</strong> ${bus.end_location}</p>
+                </div>
+            `;
+            return card;
+        }
+
+        // Add event listener for Enter key
+        document.getElementById('busStandInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBusStand();
+            }
+        });
+    </script>
+</body>
+</html> 

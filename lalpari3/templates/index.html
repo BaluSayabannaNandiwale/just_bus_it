@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Just Bus It - Find bus routes and schedules easily. Enter your city and destination to get instant bus information.">
+    <meta name="keywords" content="bus routes, bus schedule, public transport, bus finder, bus information">
+    <meta name="theme-color" content="#007BFF">
+    <title>Just Bus It - Bus Route Finder</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'images/logo.jpg' %}">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Just Bus It - Bus Route Finder">
+    <meta property="og:description" content="Find bus routes and schedules easily. Enter your city and destination to get instant bus information.">
+    <meta property="og:image" content="{% static 'images/bus.jpg' %}">
+    <meta property="og:url" content="https://justbusit.com">
+    
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="top-section" role="banner">
+            <img src="{% static 'images/logo.jpg' %}" alt="Just Bus It Logo" class="logo" width="100" height="100">
+            <h1>Just Bus It</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Search Section -->
+            <section class="search-image-section" aria-label="Search and Image Section">
+                <div class="bus-image-container">
+                    <img src="{% static 'images/bus.jpg' %}" alt="Modern bus illustration" class="bus-image" width="450" height="300">
+                </div>
+                <div class="search-container">
+                    <form role="search" aria-label="Bus route search" id="searchForm">
+                        <div class="input-group">
+                            <label for="city-name" class="visually-hidden">City Name</label>
+                            <input 
+                                type="text" 
+                                id="city-name" 
+                                placeholder="Enter city name" 
+                                aria-label="City name"
+                                required
+                                minlength="2"
+                                pattern="[a-zA-Z\s]+"
+                            >
+                        </div>
+                        <div class="input-group">
+                            <label for="destination" class="visually-hidden">Destination</label>
+                            <input 
+                                type="text" 
+                                id="destination" 
+                                placeholder="Enter destination" 
+                                aria-label="Destination"
+                                required
+                                minlength="2"
+                                pattern="[a-zA-Z\s]+"
+                            >
+                        </div>
+                        <button type="button" id="search-btn" aria-label="Search for bus routes">
+                            <span class="btn-text">Search</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="bottom-section" aria-label="Bus Details">
+                <h2>Bus Details</h2>
+                <div class="bus-details" role="region" aria-live="polite">
+                    <p><strong>Bus No.:</strong> <span id="bus-no">N/A</span></p>
+                    <p><strong>Route:</strong> <span id="route">N/A</span></p>
+                    <p><strong>Platform No.:</strong> <span id="platform-no">N/A</span></p>
+                    <p><strong>Departure Time:</strong> <span id="time">N/A</span></p>
+                </div>
+            </section>
+
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
